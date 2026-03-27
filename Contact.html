@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>التواصل</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 class="translatable">التواصل معنا</h1>
+
+<nav>
+  <a class="translatable" href="index.html">الرئيسية</a>
+  <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+  <a class="translatable" href="visits.html">زيارات الكلاب</a>
+  <a class="translatable" href="services.html">الخدمات</a>
+  <a class="translatable" href="products.html">المنتجات</a>
+  <a class="translatable" href="booking.html">الحجوزات</a>
+</nav>
+
+<p class="translatable">نرحب باستفساراتكم وزياراتكم على مدار الساعة</p>
+
+<p class="translatable">
+موقعنا الصين هونج كونج شارع الكلاب الذهبي<br>
+رقم الهاتف 0781212320<br>
+البريد الإلكتروني doogueyy9i@gmail.com<br>
+ساعات العمل 24 ساعة طوال أيام الأسبوع<br>
+مواقف سيارات متوفرة للزوار
+</p>
+
+<p class="translatable">يسعدنا استقبالكم وكلابكم الأعزاء في أي وقت</p>
+
+<p class="translatable">
+لحجز مكان لكلبك معنا ستضمن له بيئة آمنة ومريحة ورعاية شاملة تشمل الألعاب التنزه والاستحمام كما ستستفيد من متابعة صحية دورية وخدمة عملاء متاحة دائما لمساعدتك احجز الآن لتضمن راحة وسعادة كلبك طوال فترة الإقامة
+</p>
+
+<!-- 🔥 إنستقرام -->
+<p class="translatable">
+📸 تواصل معنا عبر إنستقرام:
+<a href="https://www.instagram.com/raneem_jast" target="_blank">
+  @raneem_jast
+</a>
+</p>
+
+<div class="controls">
+  <button onclick="changeFontSize('increase')">تكبير الخط</button>
+  <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+  <button onclick="changeLang('ar')">🇯🇴 الأردني</button>
+  <button onclick="changeLang('cn')">🇨🇳 الصيني</button>
+  <button onclick="readText()">تشغيل الصوت</button>
+  <button onclick="stopReading()">إيقاف الصوت</button>
+</div>
+
+<script>
+// تغيير حجم الخط
+function changeFontSize(action){
+  const body = document.body;
+  const style = window.getComputedStyle(body).fontSize;
+  let size = parseFloat(style);
+  if(action === 'increase') size += 2;
+  else if(action === 'decrease') size -= 2;
+  body.style.fontSize = size + 'px';
+}
+
+// الترجمة
+let currentLang = 'ar';
+function changeLang(lang){
+  currentLang = lang;
+  const texts = document.querySelectorAll('.translatable');
+  if(lang === 'ar'){
+    texts[0].textContent = 'التواصل معنا';
+    texts[1].textContent = 'الرئيسية';
+    texts[2].textContent = 'أنواع الكلاب';
+    texts[3].textContent = 'زيارات الكلاب';
+    texts[4].textContent = 'الخدمات';
+    texts[5].textContent = 'المنتجات';
+    texts[6].textContent = 'الحجوزات';
+    texts[7].textContent = 'نرحب باستفساراتكم وزياراتكم على مدار الساعة';
+    texts[8].textContent = 'موقعنا الصين هونج كونج شارع الكلاب الذهبي رقم الهاتف 0781212320 البريد الإلكتروني doogueyy9i@gmail.com ساعات العمل 24 ساعة طوال أيام الأسبوع مواقف سيارات متوفرة للزوار';
+    texts[9].textContent = 'يسعدنا استقبالكم وكلابكم الأعزاء في أي وقت';
+    texts[10].textContent = 'لحجز مكان لكلبك معنا ستضمن له بيئة آمنة ومريحة ورعاية شاملة تشمل الألعاب التنزه والاستحمام كما ستستفيد من متابعة صحية دورية وخدمة عملاء متاحة دائما لمساعدتك احجز الآن لتضمن راحة وسعادة كلبك طوال فترة الإقامة';
+  } else if(lang === 'cn'){
+    texts[0].textContent = '联系我们';
+    texts[1].textContent = '首页';
+    texts[2].textContent = '狗的种类';
+    texts[3].textContent = '狗狗参观';
+    texts[4].textContent = '服务';
+    texts[5].textContent = '产品';
+    texts[6].textContent = '预订';
+    texts[7].textContent = '我们随时欢迎您的咨询和访问';
+    texts[8].textContent = '我们的位置 中国 香港 狗狗黄金街 电话 0781212320 邮箱 doogueyy9i@gmail.com 工作时间 每周24小时 停车位 为访客提供';
+    texts[9].textContent = '我们很高兴随时接待您和您心爱的狗狗';
+    texts[10].textContent = '预订您的狗狗位置 将确保它有一个安全舒适的环境 包括玩具 散步和洗澡 您还将享受定期健康跟进 客户服务始终可用为您提供帮助 立即预订 确保您的狗狗在整个住宿期间舒适和快乐';
+  }
+}
+
+// قراءة النص
+function readText(){
+  window.speechSynthesis.cancel();
+  const texts = document.querySelectorAll('.translatable');
+  let fullText = '';
+  texts.forEach(el => fullText += el.innerText + ' ');
+  const speech = new SpeechSynthesisUtterance(fullText);
+  speech.lang = (currentLang === 'cn') ? 'zh-CN' : 'ar-SA';
+  speech.rate = 0.9;
+  speech.pitch = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+// إيقاف قراءة النصوص
+function stopReading(){
+  window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>

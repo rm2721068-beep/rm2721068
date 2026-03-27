@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>زيارات الكلاب</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <h1 class="translatable">الكلاب التي زارتنا</h1>
+
+  <nav>
+    <a class="translatable" href="index.html">الرئيسية</a>
+    <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+    <a class="translatable" href="visits.html">زيارات الكلاب</a>
+    <a class="translatable" href="services.html">الخدمات</a>
+    <a class="translatable" href="products.html">المنتجات</a>
+    <a class="translatable" href="booking.html">الحجوزات</a>
+  </nav>
+
+  <p class="translatable">هذه بعض الزيارات الجميلة لفندقنا</p>
+
+  <img src="image/.retal.jpeg" alt="ريتال وكلبها">
+  <p class="translatable">ريتال زارتنا مع كلبها اللطيف لونا قضت وقت ممتع في منطقة اللعب واستخدمت خدمة الاستحمام</p>
+  <p class="translatable">خدمة الاستحمام 50 دينار خدمة المشي 10 دينار الإقامة اليومية 60 دينار ريتال استمتعت بكل الأنشطة داخل الحديقة والصالة</p>
+
+  <img src="image/mohameed.png" alt="محمد وكلبه">
+  <p class="translatable">محمد جاء برفقة كلبه الوفي ماكس استمتع بنزهة في الحديقة واستخدم خدمة المشي</p>
+  <p class="translatable">خدمة المشي 15 دينار التدريب 20 دينار الإقامة اليومية 55 دينار ماكس أحب اللعب مع الكلاب الأخرى واستمتع بالمسارات الخارجية</p>
+
+  <img src="image/ham.webp" alt="حامد وكلبه">
+  <p class="translatable">حامد زارنا مع كلبه الصغير تيدي حجز غرفة في فندق الكلاب ليوم كامل واستمتع بالخدمات</p>
+  <p class="translatable">الإقامة اليومية 10250 دينار الاستحمام 45 دينار التدريب 25 دينار تيدي قضى وقت ممتع في غرفة اللعب ومناطق النشاط الداخلية والخارجية</p>
+
+  <!-- 🔥 إنستقرام -->
+  <p class="translatable">
+    📸 تواصل معنا عبر إنستقرام:
+    <a href="https://www.instagram.com/raneem_jast" target="_blank">
+      @raneem_jast
+    </a>
+  </p>
+
+  <div class="controls">
+    <button onclick="changeFontSize('increase')">تكبير الخط</button>
+    <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+    <button onclick="readText()">قراءة النص</button>
+  </div>
+
+  <div class="lang-buttons">
+    <button onclick="changeLang('ar')">الأردني</button>
+    <button onclick="changeLang('cn')">الصيني</button>
+  </div>
+
+  <script>
+    function changeFontSize(action){
+      const body = document.body;
+      const style = window.getComputedStyle(body).fontSize;
+      let size = parseFloat(style);
+      if(action === 'increase') size += 2;
+      else if(action === 'decrease') size -= 2;
+      body.style.fontSize = size + 'px';
+    }
+
+    function changeLang(lang){
+      const texts = document.querySelectorAll('.translatable');
+      if(lang === 'ar'){
+        texts.forEach(el => el.setAttribute('dir','rtl'));
+        document.documentElement.lang = 'ar';
+      } else if(lang === 'cn'){
+        texts.forEach(el => el.setAttribute('dir','ltr'));
+        document.documentElement.lang = 'zh-CN';
+      }
+    }
+
+    let utterance = null;
+
+    function readText() {
+      if(utterance && speechSynthesis.speaking){
+        speechSynthesis.cancel();
+      }
+      const texts = document.querySelectorAll('.translatable');
+      let combinedText = '';
+      texts.forEach(t => combinedText += t.textContent + '. ');
+      utterance = new SpeechSynthesisUtterance(combinedText);
+      utterance.lang = document.documentElement.lang === 'ar' ? 'ar-JO' : 'zh-CN';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+
+</body>
+</html>

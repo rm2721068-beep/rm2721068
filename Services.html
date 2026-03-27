@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الخدمات</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <h1 class="translatable">خدمات فندق الكلاب</h1>
+
+  <nav>
+    <a class="translatable" href="index.html">الرئيسية</a>
+    <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+    <a class="translatable" href="visits.html">زيارات الكلاب</a>
+    <a class="translatable" href="services.html">الخدمات</a>
+    <a class="translatable" href="products.html">المنتجات</a>
+    <a class="translatable" href="booking.html">الحجوزات</a>
+  </nav>
+
+  <p class="translatable">مرحباً بكم في صفحة الخدمات</p>
+  <p class="translatable">نقدم العديد من الخدمات المميزة لكلابكم الأعزاء</p>
+
+  <ul>
+    <li class="translatable">خدمة المشي</li>
+    <li class="translatable">استحمام الكلاب</li>
+    <li class="translatable">الرعاية البيطرية</li>
+  </ul>
+
+  <img src="image/Veterinarian.webp" alt="خدمة بيطرية">
+  <p class="translatable">خدمة الرعاية البيطرية فحوصات دورية وتطعيمات ومتابعة صحية مستمرة لكلبك</p>
+  <p class="translatable">السعر 10 دينار أردني 130 يوان صيني</p>
+
+  <img src="image/picnic.jpg" alt="نزهة كلاب">
+  <p class="translatable">خدمة النزهات رحلات ترفيهية للكلاب في الحدائق والمساحات الخضراء</p>
+  <p class="translatable">السعر 8 دينار أردني 100 يوان صيني</p>
+
+  <img src="image/Shower.jpg" alt="استحمام كلاب">
+  <p class="translatable">خدمة الاستحمام والعناية تنظيف شامل وتصفيف الشعر وقص الأظافر</p>
+  <p class="translatable">السعر 7 دينار أردني 90 يوان صيني</p>
+
+  <img src="image/kk.jpg" alt="تدريب الكلاب">
+  <p class="translatable">خدمة التدريب تعليم الطاعة والسلوكيات الجيدة للكلاب الصغيرة والكبيرة</p>
+  <p class="translatable">السعر 12 دينار أردني 155 يوان صيني</p>
+
+  <img src="image/94.jpg" alt="ملعب الكلاب">
+  <p class="translatable">منطقة اللعب أنشطة ممتعة وآمنة للكلاب للعب مع أصدقائهم</p>
+  <p class="translatable">السعر 10 دينار أردني 130 يوان صيني</p>
+
+  <img src="image/51lGyx4f22L._AC_UF350,350_QL80_.jpg" alt="تنظيف وتجميل الكلاب">
+  <p class="translatable">خدمة التجميل والعناية قص الشعر تنظيف الأذن وتنظيف الأسنان</p>
+  <p class="translatable">السعر 15 دينار أردني 200 يوان صيني</p>
+
+  <!-- 🔥 إنستقرام -->
+  <p class="translatable">
+    📸 تواصل معنا عبر إنستقرام:
+    <a href="https://www.instagram.com/raneem_jast" target="_blank">
+      @raneem_jast
+    </a>
+  </p>
+
+  <div class="controls">
+    <button onclick="changeFontSize('increase')">تكبير الخط</button>
+    <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+  </div>
+
+  <div class="lang-buttons">
+    <button onclick="changeLang('ar')">الأردني</button>
+    <button onclick="changeLang('cn')">الصيني</button>
+  </div>
+
+  <script>
+    let currentLang = 'ar';
+    let utterance = null;
+
+    function changeFontSize(action){
+      const body = document.body;
+      const style = window.getComputedStyle(body).fontSize;
+      let size = parseFloat(style);
+      if(action === 'increase') size += 2;
+      else if(action === 'decrease') size -= 2;
+      body.style.fontSize = size + 'px';
+    }
+
+    function changeLang(lang){
+      currentLang = lang;
+      const texts = document.querySelectorAll('.translatable');
+      if(lang === 'ar'){
+        texts[0].textContent = 'خدمات فندق الكلاب';
+        texts[1].textContent = 'الرئيسية';
+        texts[2].textContent = 'أنواع الكلاب';
+        texts[3].textContent = 'زيارات الكلاب';
+        texts[4].textContent = 'الخدمات';
+        texts[5].textContent = 'المنتجات';
+        texts[6].textContent = 'الحجوزات';
+        texts[7].textContent = 'مرحباً بكم في صفحة الخدمات';
+        texts[8].textContent = 'نقدم العديد من الخدمات المميزة لكلابكم الأعزاء';
+        texts[9].textContent = 'خدمة المشي';
+        texts[10].textContent = 'استحمام الكلاب';
+        texts[11].textContent = 'الرعاية البيطرية';
+        texts[12].textContent = 'خدمة الرعاية البيطرية فحوصات دورية وتطعيمات ومتابعة صحية مستمرة لكلبك';
+        texts[13].textContent = 'السعر 10 دينار أردني 130 يوان صيني';
+        texts[14].textContent = 'خدمة النزهات رحلات ترفيهية للكلاب في الحدائق والمساحات الخضراء';
+        texts[15].textContent = 'السعر 8 دينار أردني 100 يوان صيني';
+        texts[16].textContent = 'خدمة الاستحمام والعناية تنظيف شامل وتصفيف الشعر وقص الأظافر';
+        texts[17].textContent = 'السعر 7 دينار أردني 90 يوان صيني';
+        texts[18].textContent = 'خدمة التدريب تعليم الطاعة والسلوكيات الجيدة للكلاب الصغيرة والكبيرة';
+        texts[19].textContent = 'السعر 12 دينار أردني 155 يوان صيني';
+        texts[20].textContent = 'منطقة اللعب أنشطة ممتعة وآمنة للكلاب للعب مع أصدقائهم';
+        texts[21].textContent = 'السعر 10 دينار أردني 130 يوان صيني';
+        texts[22].textContent = 'خدمة التجميل والعناية قص الشعر تنظيف الأذن وتنظيف الأسنان';
+        texts[23].textContent = 'السعر 15 دينار أردني 200 يوان صيني';
+      } else if(lang === 'cn'){
+        texts[0].textContent = '狗狗酒店服务';
+        texts[1].textContent = '首页';
+        texts[2].textContent = '狗的种类';
+        texts[3].textContent = '狗狗参观';
+        texts[4].textContent = '服务';
+        texts[5].textContent = '产品';
+        texts[6].textContent = '预订';
+        texts[7].textContent = '欢迎来到服务页面';
+        texts[8].textContent = '我们为您的爱犬提供多种特色服务';
+        texts[9].textContent = '散步服务';
+        texts[10].textContent = '洗澡服务';
+        texts[11].textContent = '兽医服务';
+        texts[12].textContent = '兽医服务 定期检查 疫苗和持续健康跟踪 每只狗';
+        texts[13].textContent = '价格 10第纳尔 130元';
+        texts[14].textContent = '野餐服务 为狗狗提供花园和绿地的娱乐活动';
+        texts[15].textContent = '价格 8第纳尔 100元';
+        texts[16].textContent = '洗澡和护理服务 全面清洁 梳理和修剪指甲';
+        texts[17].textContent = '价格 7第纳尔 90元';
+        texts[18].textContent = '训练服务 教导小狗和大狗服从和良好行为';
+        texts[19].textContent = '价格 12第纳尔 155元';
+        texts[20].textContent = '游乐区 为狗狗提供安全有趣的活动 让它们和朋友们一起玩';
+        texts[21].textContent = '价格 10第纳尔 130元';
+        texts[22].textContent = '美容和护理服务 剪毛 清洁耳朵 清洁牙齿';
+        texts[23].textContent = '价格 15第纳尔 200元';
+      }
+    }
+
+    function readText(){
+      window.speechSynthesis.cancel();
+      const texts = document.querySelectorAll('.translatable');
+      let fullText = '';
+      texts.forEach(el => { fullText += el.innerText + '. '; });
+      utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = currentLang === 'cn' ? 'zh-CN' : 'ar-SA';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopReading(){
+      window.speechSynthesis.cancel();
+    }
+
+  </script>
+
+</body>
+</html>

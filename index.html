@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>فندق الكلاب - الرئيسية</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @media (max-width: 768px) {
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="translatable">فندق رعاية الكلاب</h1>
+
+  <nav>
+    <a class="translatable" href="index.html">الرئيسية</a>
+    <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+    <a class="translatable" href="visits.html">زيارات الكلاب</a>
+    <a class="translatable" href="services.html">الخدمات</a>
+    <a class="translatable" href="products.html">المنتجات</a>
+    <a class="translatable" href="booking.html">الحجوزات</a>
+  </nav>
+
+  <h2 class="translatable">مرحباً بكم في فندق الكلاب</h2>
+  <p class="translatable">مرحبا بكم في أكثر موقع جميل و فاخر ويعطيك الأمان لوضع كلبك في أفضل مكان</p>
+  <p class="translatable">هذا الموقع يقدم أفضل خدمات العناية بالكلاب في بيئة آمنة ومريحة</p>
+
+  <img src="image/logojpeg.jpeg" alt="شعار الفندق">
+  <img src="image/Poodle.jpg" alt="كلب بودل">
+
+  <!--  إنستقرام -->
+  <p class="translatable">
+    📸 للتواصل عبر إنستقرام:
+    <a href="https://www.instagram.com/raneem_jast" target="_blank">
+      @raneem_jast
+    </a>
+  </p>
+
+  <div class="controls">
+    <button onclick="changeFontSize('increase')">تكبير الخط</button>
+    <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+    <button onclick="readText()"> قراءة النص</button>
+    <button onclick="stopReading()"> إيقاف</button>
+  </div>
+
+  <div class="lang-buttons">
+    <button onclick="changeLang('ar')">🇯🇴 الأردني</button>
+    <button onclick="changeLang('cn')">🇨🇳 الصيني</button>
+  </div>
+
+  <script>
+    let currentLang = 'ar';
+    let utterance = null;
+    let fontSize = 16;
+
+    function changeFontSize(action){
+      if(action === 'increase') fontSize += 2;
+      else if(action === 'decrease') fontSize -= 2;
+      document.body.style.fontSize = fontSize + 'px';
+    }
+
+    function changeLang(lang){
+      currentLang = lang;
+      const elements = document.querySelectorAll('.translatable');
+
+      elements.forEach(el => {
+        if(lang === 'cn'){
+          el.setAttribute('dir', 'ltr');
+        } else {
+          el.setAttribute('dir', 'rtl');
+        }
+      });
+    }
+
+    function readText(){
+      window.speechSynthesis.cancel();
+
+      const texts = document.querySelectorAll('.translatable');
+      let fullText = '';
+
+      texts.forEach(el => {
+        fullText += el.innerText + '. ';
+      });
+
+      utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = currentLang === 'cn' ? 'zh-CN' : 'ar-SA';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopReading(){
+      window.speechSynthesis.cancel();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('مرحباً بكم في فندق الكلاب');
+    });
+  </script>
+
+</body>
+</html>

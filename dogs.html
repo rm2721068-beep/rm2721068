@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أنواع الكلاب</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 class="translatable">أنواع الكلاب</h1>
+
+<nav>
+  <a class="translatable" href="index.html">الرئيسية</a>
+  <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+  <a class="translatable" href="visits.html">زيارات الكلاب</a>
+  <a class="translatable" href="services.html">الخدمات</a>
+  <a class="translatable" href="products.html">المنتجات</a>
+  <a class="translatable" href="booking.html">الحجوزات</a>
+</nav>
+
+<p class="translatable">هذه بعض أنواع الكلاب المختلفة</p>
+
+<img src="image/Poodle.jpg" alt="بودل">
+<p class="translatable">كلب البودل يتميز بذكائه وسهولة تدريبه فروه مجعد ولا يتساقط بكثرة يحتاج لعناية مستمرة</p>
+
+<img src="image/Siberian Husky.jpg" alt="هاسكي">
+<p class="translatable">كلب الهاسكي السيبيري كلب نشيط ومرح يحتاج لتمارين يومية يتميز بعيونه الزرقاء وصوته العالي يحب اللعب والهرب يجب مراقبته</p>
+
+<img src="image/Silva3.jpeg" alt="وفي ومخلص">
+<p class="translatable">كلب وفي ومخلص يعشق أصحابه ويحمي المنزل يحتاج لغذاء متوازن ورعاية صحية يحب اللعب مع الأطفال وقضاء الوقت مع العائلة</p>
+
+<img src="image/mmm.avif" alt="هاسكي">
+<p class="translatable">هاسكي كلب نشيط ومرح يحب الركض واللعب في المساحات المفتوحة يتمتع بذكاء عالي وروح مرحة ويحب التفاعل مع أصحابه فروه السميك يحتاج لتمشيط دوري يحب الرحلات الطويلة والأنشطة الخارجية ويحتاج لتمارين يومية يكون سعيد جدا عند اللعب مع كلابه الأخرى ومع العائلة</p>
+
+<img src="image/2929309.jpg" alt="روت وايلر">
+<p class="translatable">روت وايلر كلب قوي وشجاع معروف بحمايته لعائلته ومنزله يحتاج لتدريب واجتماعية جيدة منذ صغره ليكون مطيع يتمتع بقوة جسدية كبيرة ويحب التمارين الرياضية اليومية ممتاز للحراسة والأنشطة الخارجية ويحتاج لنظام غذائي صحي يظهر ولاء كبير لعائلته ويحب التفاعل معها باستمرار</p>
+
+<p class="translatable">نصائح للعناية بالكلاب قدم لكلبك طعام صحي وماء نظيف يوميا وخصص له وقت للعب والمشي لتفريغ طاقته لا تنس زيارات الطبيب البيطري للتطعيمات والفحوصات وحافظ على نظافته امنحه حبك واهتمامك فهو صديق وفي يستحق الرعاية</p>
+
+<!-- 🔥 إنستقرام -->
+<p class="translatable">
+📸 تواصل معنا عبر إنستقرام:
+<a href="https://www.instagram.com/raneem_jast" target="_blank">
+  @raneem_jast
+</a>
+</p>
+
+<div class="controls">
+  <button onclick="changeFontSize('increase')">تكبير الخط</button>
+  <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+  <button onclick="changeLang('ar')">🇯🇴 الأردني</button>
+  <button onclick="changeLang('cn')">🇨🇳 الصيني</button>
+  <button onclick="readText()">تشغيل الصوت</button>
+  <button onclick="stopReading()">إيقاف الصوت</button>
+</div>
+
+<script>
+// تغيير حجم الخط
+function changeFontSize(action){
+  const body = document.body;
+  const style = window.getComputedStyle(body).fontSize;
+  let size = parseFloat(style);
+  if(action === 'increase') size += 2;
+  else if(action === 'decrease') size -= 2;
+  body.style.fontSize = size + 'px';
+}
+
+// الترجمة
+let currentLang = 'ar';
+function changeLang(lang){
+  currentLang = lang;
+  const texts = document.querySelectorAll('.translatable');
+
+  if(lang === 'ar'){
+    texts[0].textContent = 'أنواع الكلاب';
+    texts[1].textContent = 'الرئيسية';
+    texts[2].textContent = 'أنواع الكلاب';
+    texts[3].textContent = 'زيارات الكلاب';
+    texts[4].textContent = 'الخدمات';
+    texts[5].textContent = 'المنتجات';
+    texts[6].textContent = 'الحجوزات';
+    texts[7].textContent = 'هذه بعض أنواع الكلاب المختلفة';
+    texts[8].textContent = 'كلب البودل يتميز بذكائه وسهولة تدريبه فروه مجعد ولا يتساقط بكثرة يحتاج لعناية مستمرة';
+    texts[9].textContent = 'كلب الهاسكي السيبيري كلب نشيط ومرح يحتاج لتمارين يومية يتميز بعيونه الزرقاء وصوته العالي يحب اللعب والهرب يجب مراقبته';
+    texts[10].textContent = 'كلب وفي ومخلص يعشق أصحابه ويحمي المنزل يحتاج لغذاء متوازن ورعاية صحية يحب اللعب مع الأطفال وقضاء الوقت مع العائلة';
+    texts[11].textContent = 'هاسكي كلب نشيط ومرح يحب الركض واللعب في المساحات المفتوحة يتمتع بذكاء عالي وروح مرحة ويحب التفاعل مع أصحابه فروه السميك يحتاج لتمشيط دوري يحب الرحلات الطويلة والأنشطة الخارجية ويحتاج لتمارين يومية يكون سعيد جدا عند اللعب مع كلابه الأخرى ومع العائلة';
+    texts[12].textContent = 'روت وايلر كلب قوي وشجاع معروف بحمايته لعائلته ومنزله يحتاج لتدريب واجتماعية جيدة منذ صغره ليكون مطيع يتمتع بقوة جسدية كبيرة ويحب التمارين الرياضية اليومية ممتاز للحراسة والأنشطة الخارجية ويحتاج لنظام غذائي صحي يظهر ولاء كبير لعائلته ويحب التفاعل معها باستمرار';
+    texts[13].textContent = 'نصائح للعناية بالكلاب قدم لكلبك طعام صحي وماء نظيف يوميا وخصص له وقت للعب والمشي لتفريغ طاقته لا تنس زيارات الطبيب البيطري للتطعيمات والفحوصات وحافظ على نظافته امنحه حبك واهتمامك فهو صديق وفي يستحق الرعاية';
+
+  } else if(lang === 'cn'){
+    texts[0].textContent = '狗的种类';
+    texts[1].textContent = '首页';
+    texts[2].textContent = '狗的种类';
+    texts[3].textContent = '狗狗参观';
+    texts[4].textContent = '服务';
+    texts[5].textContent = '产品';
+    texts[6].textContent = '预订';
+    texts[7].textContent = '这里是一些不同的狗的种类';
+    texts[8].textContent = '贵宾犬 聪明 容易训练 卷毛 不易掉毛 需要持续护理';
+    texts[9].textContent = '西伯利亚哈士奇 活泼 需要每日锻炼 蓝眼睛 大声 喜欢玩耍和逃跑 需要监控';
+    texts[10].textContent = '忠诚的狗 喜欢主人保护家庭 需要均衡饮食和健康护理 喜欢和孩子玩耍 和家人共度时间';
+    texts[11].textContent = '哈士奇 活泼 喜欢跑步和玩耍 开放空间 高智力 喜欢和主人互动 厚毛 需要定期梳理 喜欢远足和户外活动 需要每日锻炼 与其他狗和家庭玩耍非常开心';
+    texts[12].textContent = '罗威纳 强壮 勇敢 保护家人和家庭 从小需要训练和社交 顺从 强壮 喜欢每日锻炼 适合看护和户外活动 需要健康饮食 对家人忠诚 喜欢互动';
+    texts[13].textContent = '狗狗护理建议 每天提供健康食物和清洁水 为狗安排玩耍和散步时间 定期访问兽医 接种疫苗和检查 保持清洁 给它爱和关心 它是值得关心的忠诚朋友';
+  }
+}
+
+// قراءة النص
+function readText(){
+  window.speechSynthesis.cancel();
+  const texts = document.querySelectorAll('.translatable');
+  let fullText = '';
+  texts.forEach(el => fullText += el.innerText + ' ');
+  const speech = new SpeechSynthesisUtterance(fullText);
+  speech.lang = (currentLang === 'cn') ? 'zh-CN' : 'ar-SA';
+  speech.rate = 0.9;
+  speech.pitch = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+// إيقاف الصوت
+function stopReading(){
+  window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>

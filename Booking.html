@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الحجوزات</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 class="translatable">احجز مكان لكلبك</h1>
+
+<nav>
+  <a class="translatable" href="index.html">الرئيسية</a>
+  <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+  <a class="translatable" href="visits.html">زيارات الكلاب</a>
+  <a class="translatable" href="services.html">الخدمات</a>
+  <a class="translatable" href="products.html">المنتجات</a>
+  <a class="translatable" href="booking.html">الحجوزات</a>
+</nav>
+
+<p class="translatable">احجز مكان لكلبك الآن في فندقنا المميز</p>
+<p class="translatable">نقدم خصومات خاصة للحجوزات الأسبوعية والشهرية</p>
+
+<form>
+    <label class="translatable" for="name">اسم المالك</label><br>
+    <input type="text" id="name" name="name" placeholder="أدخل اسمك"><br><br>
+
+    <label class="translatable" for="phone">رقم الهاتف</label><br>
+    <input type="text" id="phone" name="phone" placeholder="أدخل رقم هاتفك"><br><br>
+
+    <label class="translatable" for="dogType">نوع الكلب</label><br>
+    <input type="text" id="dogType" name="dogType" placeholder="أدخل نوع كلبك"><br><br>
+    
+    <label class="translatable" for="service">الخدمة المطلوبة</label><br>
+    <input type="text" id="service" name="service" placeholder="أدخل الخدمة التي تريدها"><br><br>
+
+    <label class="translatable" for="startDate">تاريخ الوصول</label><br>
+    <input type="date" id="startDate" name="startDate"><br><br>
+
+    <label class="translatable" for="endDate">تاريخ المغادرة</label><br>
+    <input type="date" id="endDate" name="endDate"><br><br>
+
+    <input type="button" class="translatable" value="احجز الآن" onclick="book()">
+</form>
+
+<p class="translatable">
+الحجز معنا يضمن لكلبك رعاية كاملة تشمل اللعب الاستحمام والمشي اليومي كما ستستمتع براحة البال مع متابعة صحية متواصلة وخدمة عملاء متاحة على مدار الساعة احجز الآن لتضمن السعادة والراحة لكلبك
+</p>
+
+<!-- 🔥 إنستقرام -->
+<p class="translatable">
+📸 تواصل معنا عبر إنستقرام:
+<a href="https://www.instagram.com/raneem_jast" target="_blank">
+  @raneem_jast
+</a>
+</p>
+
+<div class="controls">
+    <button onclick="changeFontSize('increase')">تكبير الخط</button>
+    <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+    <button onclick="changeLang('ar')">🇯🇴 الأردني</button>
+    <button onclick="changeLang('cn')">🇨🇳 الصيني</button>
+    <button onclick="readText()">تشغيل الصوت</button>
+    <button onclick="stopReading()">إيقاف الصوت</button>
+</div>
+
+<script>
+// تغيير حجم الخط
+function changeFontSize(action){
+  const body = document.body;
+  const style = window.getComputedStyle(body).fontSize;
+  let size = parseFloat(style);
+  if(action === 'increase') size += 2;
+  else if(action === 'decrease') size -= 2;
+  body.style.fontSize = size + 'px';
+}
+
+// الترجمة
+let currentLang = 'ar';
+function changeLang(lang){
+  currentLang = lang;
+  const texts = document.querySelectorAll('.translatable');
+
+  if(lang === 'ar'){
+    texts.forEach(el => el.setAttribute('dir','rtl'));
+  } else {
+    texts.forEach(el => el.setAttribute('dir','ltr'));
+  }
+}
+
+// الحجز
+function book() {
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const dogType = document.getElementById('dogType').value;
+    const service = document.getElementById('service').value;
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
+
+    if(name === "" || phone === "" || dogType === "" || service === "" || startDate === "" || endDate === ""){
+        alert('هناك خطأ تأكد من فضلك جميع الحقول مطلوبة');
+        return;
+    }
+
+    if(!isNaN(name)){
+        alert('الاسم يجب أن يحتوي على أحرف فقط');
+        return;
+    }
+
+    if(isNaN(phone)){
+        alert('رقم الهاتف يجب أن يكون أرقام فقط');
+        return;
+    }
+
+    if(new Date(endDate) <= new Date(startDate)){
+        alert('تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول');
+        return;
+    }
+
+    alert("تم الحجز بنجاح!");
+}
+
+// قراءة النص
+function readText(){
+  window.speechSynthesis.cancel();
+  const texts = document.querySelectorAll('.translatable');
+  let fullText = '';
+  texts.forEach(el => fullText += el.innerText + ' ');
+  const speech = new SpeechSynthesisUtterance(fullText);
+  speech.lang = (currentLang === 'cn') ? 'zh-CN' : 'ar-SA';
+  speech.rate = 0.9;
+  speech.pitch = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+// إيقاف الصوت
+function stopReading(){
+  window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>

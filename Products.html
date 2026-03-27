@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>فندق الكلاب Dog Resting Area المنتجات</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1 class="translatable">فندق رعاية الكلاب المنتجات</h1>
+
+<nav>
+  <a class="translatable" href="index.html">الرئيسية</a>
+  <a class="translatable" href="dogs.html">أنواع الكلاب</a>
+  <a class="translatable" href="visits.html">زيارات الكلاب</a>
+  <a class="translatable" href="services.html">الخدمات</a>
+  <a class="translatable" href="products.html">المنتجات</a>
+  <a class="translatable" href="booking.html">الحجوزات</a>
+</nav>
+
+<p class="translatable">مرحباً بكم في موقع Dog Resting Area</p>
+<p class="translatable">منتجات العناية بالكلاب نوفر لكم أفضل المنتجات لراحة وصحة كلبكم</p>
+
+<h3 class="translatable">المنتجات المتوفرة</h3>
+
+<img src="image/food2.jpg" alt="طعام كلاب">
+<p class="translatable"><strong>طعام كلاب فود</strong></p>
+<p class="translatable">السعر 3 دينار أردني 40 يوان صيني</p>
+<p class="translatable">طعام جاف متكامل غني بالفيتامينات والبروتينات يناسب جميع السلالات ويقوي مناعة الكلب</p>
+
+<img src="image/Screenshot 2026-03-09 120014.png" alt="ألعاب كلاب">
+<p class="translatable"><strong>ألعاب كلاب تشمل العضاضة</strong></p>
+<p class="translatable">السعر 2 دينار أردني 50 يوان صيني</p>
+<p class="translatable">ألعاب آمنة وقوية تساعد على تنظيف أسنان الكلب وتسلية وقضاء وقت ممتع</p>
+
+<img src="image/.855.webp" alt="وعاء اضافي">
+<p class="translatable"><strong>وعاء طعام وماء</strong></p>
+<p class="translatable">السعر 5 دينار أردني 65 يوان صيني</p>
+<p class="translatable">وعاء مريح للكلاب مصنوع من مواد آمنة وسهلة التنظيف</p>
+
+<img src="image/d4caa.webp" alt="سرير كلاب">
+<p class="translatable"><strong>سرير الكلاب</strong></p>
+<p class="translatable">السعر 10 دينار أردني 130 يوان صيني</p>
+<p class="translatable">سرير ناعم ومريح يوفر الراحة التامة للكلب أثناء النوم</p>
+
+<img src="image/06-08-2024_0219pm35bb131dfe1645484505.jpeg" alt="حزام مشي">
+<p class="translatable"><strong>حزام المشي</strong></p>
+<p class="translatable">السعر 7 دينار أردني 90 يوان صيني</p>
+<p class="translatable">حزام متين وسهل الاستخدام لتسهيل المشي بأمان للكلب</p>
+
+<!-- 🔥 حساب الإنستقرام -->
+<p class="translatable">
+  📸 تواصل معنا عبر إنستقرام:
+  <a href="https://www.instagram.com/raneem_jast" target="_blank">
+    @raneem_jast
+  </a>
+</p>
+
+<div class="controls">
+  <button onclick="changeFontSize('increase')">تكبير الخط</button>
+  <button onclick="changeFontSize('decrease')">تصغير الخط</button>
+  <button onclick="changeLang('ar')">الأردني</button>
+  <button onclick="changeLang('cn')">الصيني</button>
+  <button onclick="readText()">قراءة النص</button>
+  <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<script>
+let currentLang = 'ar';
+let utterance = null;
+
+function changeFontSize(action){
+  const body = document.body;
+  const style = window.getComputedStyle(body).fontSize;
+  let size = parseFloat(style);
+  if(action === 'increase') size += 2;
+  else if(action === 'decrease') size -= 2;
+  body.style.fontSize = size + 'px';
+}
+
+function changeLang(lang){
+  currentLang = lang;
+  const texts = document.querySelectorAll('.translatable');
+  if(lang === 'ar'){
+    texts.forEach(el => el.setAttribute('dir','rtl'));
+  } else {
+    texts.forEach(el => el.setAttribute('dir','ltr'));
+  }
+}
+
+function readText(){
+  window.speechSynthesis.cancel();
+  const texts = document.querySelectorAll('.translatable');
+  let fullText = '';
+  texts.forEach(el => { fullText += el.innerText + '. '; });
+  utterance = new SpeechSynthesisUtterance(fullText);
+  utterance.lang = currentLang === 'cn' ? 'zh-CN' : 'ar-SA';
+  utterance.rate = 0.9;
+  utterance.pitch = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopReading(){
+  window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
